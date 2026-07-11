@@ -147,3 +147,27 @@ class ArticleRepository:
                 }
 
             ).fetchone()
+        
+
+# ==========================================
+# Get All Articles
+# ==========================================
+    @staticmethod
+    def get_all_articles():
+
+        query = text("""
+            SELECT
+                refid,
+                cn_id,
+                cn_title,
+                xml_content,
+                deeplink,
+                lang
+            FROM web_content_gen
+            WHERE stat='A'
+            ORDER BY refid
+        """)
+
+        with engine.connect() as conn:
+
+            return conn.execute(query).fetchall()
