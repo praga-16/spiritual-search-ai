@@ -1,4 +1,4 @@
-from app.services.transliterator import Transliterator
+from app.services.transliteration_service import TransliterationService
 
 
 class DocumentBuilder:
@@ -33,9 +33,9 @@ class DocumentBuilder:
 
         tamil_text = "\n".join(parts)
 
-        tanglish = Transliterator.tamil_to_tanglish(
-            tamil_text
-        )
+        service = TransliterationService()
+
+        tanglish = service.convert(tamil_text)
 
         article.search_text = (
             tamil_text
